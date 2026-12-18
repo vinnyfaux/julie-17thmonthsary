@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>17 reasons i love you, julie</title>
+<meta name="claude:search" content="A private love-letter page for a 17th monthsary. Reasons appear one at a time as you tap a button, with a counter and a final message. Soft pink romantic look, like a digital card or scrapbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff1f4; --card:#ffffff; --ink:#4a2a35; --soft:#9a6b79; --accent:#e0577d; --accent2:#f7b6c6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#241319; --card:#33202a; --ink:#ffe8ee; --soft:#d9a3b3; --accent:#ff7a9e; --accent2:#6b3347; }
+}
+:root[data-theme="dark"]{ --bg:#241319; --card:#33202a; --ink:#ffe8ee; --soft:#d9a3b3; --accent:#ff7a9e; --accent2:#6b3347; }
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.wrap{width:100%;max-width:460px;text-align:center}
+h1{font-family:'Caveat',cursive;font-size:2.1rem;line-height:1.15;margin:0 0 8px;color:var(--accent)}
+.sub{color:var(--soft);margin:0 0 22px}
+.card{background:var(--card);border-radius:22px;padding:30px 24px;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(224,87,125,.18)}
+.num{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--accent)}
+.reason{font-size:1.2rem;line-height:1.6;margin:10px 0 0;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent2)}
+.dot.on{background:var(--accent)}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 28px;cursor:pointer;font-size:1rem}
+button:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);margin-left:8px}
+.final{font-family:'Caveat',cursive;font-size:1.9rem;line-height:1.4;color:var(--accent)}
+.hint{color:var(--soft);font-size:.9rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>17 reasons i love you, for every month we’ve been together</h1>
+  <p class="sub">happy 17th monthsary, julie</p>
+  <div class="card" id="card">
+    <div class="num">for you</div>
+    <p class="reason">tap the button to open your first reason</p>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div>
+    <button id="next">open reason 1</button>
+    <button class="ghost" id="back" hidden>back</button>
+  </div>
+  <p class="hint" id="hint">17 months, 17 reasons</p>
+</div>
+<script>
+var reasons = [
+  "you work harder than anyone i know, and i'm proud of you every single day.",
+  "you're so silly, and you make me laugh without even trying.",
+  "you're so cute, even through my laptop, and my tiny phone screen.",
+  "you stay patient with me even when we're so far apart.",
+  "you make the distance between us feel smaller.",
+  "you keep going even when school gets tiring.",
+  "your voice is my favorite sound at the end of the day.",
+  "you love me on my good days and on my not so good days.",
+  "your silly voice stims and random singing makes me adore you even more.",
+  "you notice the little things and you care about them.",
+  "you push me to be better without ever making me feel small.",
+  "you make me excited about the future.",
+  "your laugh can fix a bad day in seconds.",
+  "i can be completely myself with you.",
+  "you make me feel chosen, every single day.",
+  "17 months in, and i would choose you for 17 more, and then some.",
+  "i can see us building a life together, and someday i want to call you my wife."
+];
+var i = 0;
+var card = document.getElementById('card');
+var dots = document.getElementById('dots');
+var nextBtn = document.getElementById('next');
+var backBtn = document.getElementById('back');
+var hint = document.getElementById('hint');
+function drawDots(){
+  dots.innerHTML = '';
+  for (var k = 0; k < reasons.length; k++){
+    var d = document.createElement('span');
+    d.className = 'dot' + (k < i ? ' on' : '');
+    dots.appendChild(d);
+  }
+}
+function show(){
+  drawDots();
+  backBtn.hidden = i < 2;
+  if (i === 0){
+    card.innerHTML = '<div class="num">for you</div><p class="reason">tap the button to open your first reason</p>';
+    nextBtn.textContent = 'open reason 1';
+    return;
+  }
+  if (i <= reasons.length){
+    card.innerHTML = '<div class="num">reason ' + i + ' of ' + reasons.length + '</div><p class="reason"></p>';
+    card.querySelector('.reason').textContent = reasons[i-1];
+    nextBtn.textContent = i === reasons.length ? 'one last thing' : 'next reason';
+    hint.textContent = 'reason ' + i + ' of 17';
+  } else {
+    card.innerHTML = '<p class="final">happy 17th monthsary, my love.<br>i love you, today and always.</p>';
+    nextBtn.textContent = 'read them again';
+    backBtn.hidden = true;
+    hint.textContent = 'always yours';
+  }
+}
+nextBtn.addEventListener('click', function(){
+  if (i > reasons.length){ i = 0; hint.textContent = '17 months, 17 reasons'; }
+  else { i++; }
+  show();
+});
+backBtn.addEventListener('click', function(){ if (i > 1){ i--; show(); } });
+show();
+</script>
+</body>
+</html>
